@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B2B SaaS Lead Registration</title>
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --success: #22c55e;
+            --error: #ef4444;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .form-container {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+            width: 100%;
+            max-width: 450px;
+            transition: transform 0.3s ease;
+        }
+
+        .form-container:hover {
+            transform: translateY(-2px);
+        }
+
+        h2 {
+            color: var(--text-main);
+            margin-bottom: 8px;
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        p {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+            position: relative;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #334155;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            font-size: 15px;
+            color: var(--text-main);
+            outline: none;
+            transition: all 0.25s ease;
+            background-color: #fafafa;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--primary);
+            background-color: #fff;
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+        }
+
+        /* Interactive validation colors */
+        .valid-input {
+            border-color: var(--success) !important;
+            box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.1) !important;
+        }
+
+        .invalid-input {
+            border-color: var(--error) !important;
+            box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.1) !important;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        button:hover {
+            background: var(--primary-hover);
+        }
+
+        button:disabled {
+            background: #cbd5e1;
+            cursor: not-allowed;
+        }
+
+        /* Custom Spinner */
+        .spinner {
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 0.8s linear infinite;
+            display: none;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Soft Interactive Response Message */
+        #response-msg {
+            margin-top: 20px;
+            padding: 14px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 500;
+            display: none;
+            text-align: center;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .success { 
+            background: #f0fdf4; 
+            color: #166534; 
+            border: 1px solid #bbf7d0;
+        }
+        .error { 
+            background: #fef2f2; 
+            color: #991b1b; 
+            border: 1px solid #fecaca;
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <h2>Start Your Free Trial</h2>
+    <p>Get instant access to your automated dashboard.</p>
+    
+    <form id="leadForm">
+        <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" required placeholder="John Doe">
+        </div>
+        
+        <div class="form-group">
+            <label for="email">Work Email</label>
+            <input type="email" id="email" required placeholder="john@company.com">
+        </div>
+        
+        <div class="form-group">
+            <label for="companySize">Company Size (Employees)</label>
+            <select id="companySize" required>
+                <option value="">Select size...</option>
+                <option value="1-10">1 - 10 employees</option>
+                <option value="11-99">11 - 99 employees</option>
+                <option value="100+">100+ employees (Enterprise)</option>
+            </select>
+        </div>
+        
+        <button type="submit" id="submitBtn">
+            <span class="spinner" id="btnSpinner"></span>
+            <span id="btnText">Get Started</span>
+        </button>
+    </form>
+    
+    <div id="response-msg"></div>
+</div>
+
+<script>
+    const form = document.getElementById('leadForm');
+    const emailInput = document.getElementById('email');
+    const nameInput = document.getElementById('name');
+    const companySelect = document.getElementById('companySize');
+    const submitBtn = document.getElementById('submitBtn');
+    const btnSpinner = document.getElementById('btnSpinner');
+    const btnText = document.getElementById('btnText');
+    const responseBox = document.getElementById('response-msg');
+
+    // 1. Live Email Validation (Interactivity)
+    emailInput.addEventListener('input', function() {
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (emailPattern.test(emailInput.value)) {
+            emailInput.classList.remove('invalid-input');
+            emailInput.classList.add('valid-input');
+        } else if (emailInput.value === "") {
+            emailInput.classList.remove('valid-input', 'invalid-input');
+        } else {
+            emailInput.classList.remove('valid-input');
+            emailInput.classList.add('invalid-input');
+        }
+    });
+
+    // Reset styles on inputs
+    [nameInput, companySelect].forEach(element => {
+        element.addEventListener('input', () => {
+            if (element.value !== "") {
+                element.classList.add('valid-input');
+            } else {
+                element.classList.remove('valid-input');
+            }
+        });
+    });
+
+    // 2. Submit Event with Button States
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // UI reset aur loading state activate karein
+        responseBox.style.display = 'none';
+        submitBtn.disabled = true;
+        btnSpinner.style.display = 'block';
+        btnText.innerText = 'Connecting to Server...';
+        
+        // n8n Webhook URL (Apna dynamic webhook id check kar k change karein agar zaroorat ho)
+        const n8nWebhookUrl = 'http://localhost:5678/webhook-test/7d267506-1ad4-4419-954b-9b36227aa6ff';
+        
+        const payload = {
+            name: nameInput.value,
+            email: emailInput.value,
+            companySize: companySelect.value
+        };
+        
+        fetch(n8nWebhookUrl, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(payload)
+        })
+        .then(response => {
+            if (response.ok) {
+                // Success Interactive Feedback
+                responseBox.className = 'success';
+                responseBox.innerText = '🎉 Verification Email Sent Successfully!';
+                responseBox.style.display = 'block';
+                form.reset();
+                
+                // Input visual indicators remove karein
+                [nameInput, emailInput, companySelect].forEach(el => el.classList.remove('valid-input', 'invalid-input'));
+            } else {
+                throw new Error('Server responded with error');
+            }
+        })
+        .catch(error => {
+            // Error Interactive Feedback
+            responseBox.className = 'error';
+            responseBox.innerText = '⚠️ System Busy. Please try again later.';
+            responseBox.style.display = 'block';
+        })
+        .finally(() => {
+            // Loading state khatam karein
+            submitBtn.disabled = false;
+            btnSpinner.style.display = 'none';
+            btnText.innerText = 'Get Started';
+        });
+    });
+</script>
+
+</body>
+</html>
